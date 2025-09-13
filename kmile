@@ -1,0 +1,191 @@
+#!/bin/bash
+# Kmile - Extended Universal Unit & Currency Converter
+
+Kmile() {
+	NUM=$1
+	FROM=$2
+	TO=$3
+	RESULT=""
+
+	case "$FROM" in
+		# Length
+		"km")
+			case "$TO" in
+				"m") RESULT=$(echo "scale=6; $NUM*1000" | bc) ;;
+				"cm") RESULT=$(echo "scale=6; $NUM*100000" | bc) ;;
+				"mm") RESULT=$(echo "scale=6; $NUM*1000000" | bc) ;;
+				"mi") RESULT=$(echo "scale=6; $NUM*0.621371" | bc) ;;
+				"yd") RESULT=$(echo "scale=6; $NUM*1093.61" | bc) ;;
+				"ft") RESULT=$(echo "scale=6; $NUM*3280.84" | bc) ;;
+				"in") RESULT=$(echo "scale=6; $NUM*39370.1" | bc) ;;
+				*) RESULT="Target unit not supported for km" ;;
+			esac ;;
+		"m")
+			case "$TO" in
+				"km") RESULT=$(echo "scale=6; $NUM/1000" | bc) ;;
+				"cm") RESULT=$(echo "scale=6; $NUM*100" | bc) ;;
+				"mm") RESULT=$(echo "scale=6; $NUM*1000" | bc) ;;
+				"mi") RESULT=$(echo "scale=6; $NUM*0.000621371" | bc) ;;
+				"yd") RESULT=$(echo "scale=6; $NUM*1.09361" | bc) ;;
+				"ft") RESULT=$(echo "scale=6; $NUM*3.28084" | bc) ;;
+				"in") RESULT=$(echo "scale=6; $NUM*39.3701" | bc) ;;
+				*) RESULT="Target unit not supported for m" ;;
+			esac ;;
+		"cm")
+			case "$TO" in
+				"m") RESULT=$(echo "scale=6; $NUM/100" | bc) ;;
+				"km") RESULT=$(echo "scale=6; $NUM/100000" | bc) ;;
+				"mm") RESULT=$(echo "scale=6; $NUM*10" | bc) ;;
+				"mi") RESULT=$(echo "scale=6; $NUM*0.00000621371" | bc) ;;
+				"yd") RESULT=$(echo "scale=6; $NUM*0.0109361" | bc) ;;
+				"ft") RESULT=$(echo "scale=6; $NUM*0.0328084" | bc) ;;
+				"in") RESULT=$(echo "scale=6; $NUM*0.393701" | bc) ;;
+				*) RESULT="Target unit not supported for cm" ;;
+			esac ;;
+		"mm")
+			case "$TO" in
+				"m") RESULT=$(echo "scale=6; $NUM/1000" | bc) ;;
+				"cm") RESULT=$(echo "scale=6; $NUM/10" | bc) ;;
+				"km") RESULT=$(echo "scale=6; $NUM/1000000" | bc) ;;
+				"mi") RESULT=$(echo "scale=6; $NUM*0.000000621371" | bc) ;;
+				"yd") RESULT=$(echo "scale=6; $NUM*0.00109361" | bc) ;;
+				"ft") RESULT=$(echo "scale=6; $NUM*0.00328084" | bc) ;;
+				"in") RESULT=$(echo "scale=6; $NUM*0.0393701" | bc) ;;
+				*) RESULT="Target unit not supported for mm" ;;
+			esac ;;
+		"mi")
+			case "$TO" in
+				"km") RESULT=$(echo "scale=6; $NUM*1.60934" | bc) ;;
+				"m") RESULT=$(echo "scale=6; $NUM*1609.34" | bc) ;;
+				"cm") RESULT=$(echo "scale=6; $NUM*160934" | bc) ;;
+				"mm") RESULT=$(echo "scale=6; $NUM*1609340" | bc) ;;
+				"yd") RESULT=$(echo "scale=6; $NUM*1760" | bc) ;;
+				"ft") RESULT=$(echo "scale=6; $NUM*5280" | bc) ;;
+				"in") RESULT=$(echo "scale=6; $NUM*63360" | bc) ;;
+				*) RESULT="Target unit not supported for mi" ;;
+			esac ;;
+		"yd")
+			case "$TO" in
+				"m") RESULT=$(echo "scale=6; $NUM*0.9144" | bc) ;;
+				"cm") RESULT=$(echo "scale=6; $NUM*91.44" | bc) ;;
+				"mm") RESULT=$(echo "scale=6; $NUM*914.4" | bc) ;;
+				"km") RESULT=$(echo "scale=6; $NUM*0.0009144" | bc) ;;
+				"mi") RESULT=$(echo "scale=6; $NUM*0.000568182" | bc) ;;
+				"ft") RESULT=$(echo "scale=6; $NUM*3" | bc) ;;
+				"in") RESULT=$(echo "scale=6; $NUM*36" | bc) ;;
+				*) RESULT="Target unit not supported for yd" ;;
+			esac ;;
+		"ft")
+			case "$TO" in
+				"m") RESULT=$(echo "scale=6; $NUM*0.3048" | bc) ;;
+				"cm") RESULT=$(echo "scale=6; $NUM*30.48" | bc) ;;
+				"mm") RESULT=$(echo "scale=6; $NUM*304.8" | bc) ;;
+				"km") RESULT=$(echo "scale=6; $NUM*0.0003048" | bc) ;;
+				"mi") RESULT=$(echo "scale=6; $NUM*0.000189394" | bc) ;;
+				"yd") RESULT=$(echo "scale=6; $NUM*0.333333" | bc) ;;
+				"in") RESULT=$(echo "scale=6; $NUM*12" | bc) ;;
+				*) RESULT="Target unit not supported for ft" ;;
+			esac ;;
+		"in")
+			case "$TO" in
+				"m") RESULT=$(echo "scale=6; $NUM*0.0254" | bc) ;;
+				"cm") RESULT=$(echo "scale=6; $NUM*2.54" | bc) ;;
+				"mm") RESULT=$(echo "scale=6; $NUM*25.4" | bc) ;;
+				"km") RESULT=$(echo "scale=6; $NUM*0.0000254" | bc) ;;
+				"mi") RESULT=$(echo "scale=6; $NUM*0.0000157828" | bc) ;;
+				"yd") RESULT=$(echo "scale=6; $NUM*0.0277778" | bc) ;;
+				"ft") RESULT=$(echo "scale=6; $NUM*0.0833333" | bc) ;;
+				*) RESULT="Target unit not supported for in" ;;
+			esac ;;
+
+		# Weight
+		"kg")
+			case "$TO" in
+				"g") RESULT=$(echo "scale=6; $NUM*1000" | bc) ;;
+				"mg") RESULT=$(echo "scale=6; $NUM*1000000" | bc) ;;
+				"lb") RESULT=$(echo "scale=6; $NUM*2.20462" | bc) ;;
+				"oz") RESULT=$(echo "scale=6; $NUM*35.274" | bc) ;;
+				*) RESULT="Target unit not supported for kg" ;;
+			esac ;;
+		"g")
+			case "$TO" in
+				"kg") RESULT=$(echo "scale=6; $NUM/1000" | bc) ;;
+				"mg") RESULT=$(echo "scale=6; $NUM*1000" | bc) ;;
+				"lb") RESULT=$(echo "scale=6; $NUM*0.00220462" | bc) ;;
+				"oz") RESULT=$(echo "scale=6; $NUM*0.035274" | bc) ;;
+				*) RESULT="Target unit not supported for g" ;;
+			esac ;;
+		"lb")
+			case "$TO" in
+				"kg") RESULT=$(echo "scale=6; $NUM*0.453592" | bc) ;;
+				"g") RESULT=$(echo "scale=6; $NUM*453.592" | bc) ;;
+				"oz") RESULT=$(echo "scale=6; $NUM*16" | bc) ;;
+				*) RESULT="Target unit not supported for lb" ;;
+			esac ;;
+		"oz")
+			case "$TO" in
+				"kg") RESULT=$(echo "scale=6; $NUM*0.0283495" | bc) ;;
+				"g") RESULT=$(echo "scale=6; $NUM*28.3495" | bc) ;;
+				"lb") RESULT=$(echo "scale=6; $NUM*0.0625" | bc) ;;
+				*) RESULT="Target unit not supported for oz" ;;
+			esac ;;
+
+		# Volume
+		"l")
+			case "$TO" in
+				"ml") RESULT=$(echo "scale=6; $NUM*1000" | bc) ;;
+				"gal") RESULT=$(echo "scale=6; $NUM*0.264172" | bc) ;;
+				"qt") RESULT=$(echo "scale=6; $NUM*1.05669" | bc) ;;
+				"pt") RESULT=$(echo "scale=6; $NUM*2.11338" | bc) ;;
+				"cup") RESULT=$(echo "scale=6; $NUM*4.22675" | bc) ;;
+				*) RESULT="Target unit not supported for l" ;;
+			esac ;;
+		"ml")
+			case "$TO" in
+				"l") RESULT=$(echo "scale=6; $NUM/1000" | bc) ;;
+				"gal") RESULT=$(echo "scale=6; $NUM*0.000264172" | bc) ;;
+				"qt") RESULT=$(echo "scale=6; $NUM*0.00105669" | bc) ;;
+				"pt") RESULT=$(echo "scale=6; $NUM*0.00211338" | bc) ;;
+				"cup") RESULT=$(echo "scale=6; $NUM*0.00422675" | bc) ;;
+				*) RESULT="Target unit not supported for ml" ;;
+			esac ;;
+
+		# Currency
+		"€")
+			case "$TO" in
+				"$") RESULT=$(echo "scale=2; $NUM*1.10" | bc) ;;
+				"£") RESULT=$(echo "scale=2; $NUM*0.88" | bc) ;;
+				"¥") RESULT=$(echo "scale=2; $NUM*149.5" | bc) ;;
+				*) RESULT="Currency not supported" ;;
+			esac ;;
+		"$")
+			case "$TO" in
+				"€") RESULT=$(echo "scale=2; $NUM*0.91" | bc) ;;
+				"£") RESULT=$(echo "scale=2; $NUM*0.80" | bc) ;;
+				"¥") RESULT=$(echo "scale=2; $NUM*136" | bc) ;;
+				*) RESULT="Currency not supported" ;;
+			esac ;;
+		"£")
+			case "$TO" in
+				"€") RESULT=$(echo "scale=2; $NUM*1.14" | bc) ;;
+				"$") RESULT=$(echo "scale=2; $NUM*1.25" | bc) ;;
+				"¥") RESULT=$(echo "scale=2; $NUM*170" | bc) ;;
+				*) RESULT="Currency not supported" ;;
+			esac ;;
+		"¥")
+			case "$TO" in
+				"€") RESULT=$(echo "scale=2; $NUM*0.0067" | bc) ;;
+				"$") RESULT=$(echo "scale=2; $NUM*0.0074" | bc) ;;
+				"£") RESULT=$(echo "scale=2; $NUM*0.0059" | bc) ;;
+				*) RESULT="Currency not supported" ;;
+			esac ;;
+
+		*)
+			RESULT="Source unit not supported" ;;
+	esac
+
+	echo "$RESULT"
+}
+
+# Run with command line arguments
+Kmile "$1" "$2" "$3"
